@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The 5 Elements Quest</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div id="hud-player" class="hud-box"><span class="icon">👤</span> <span id="player-display">Player1</span></div>
+                <div id="hud-lives" class="hud-box"><span class="icon">❤️</span> x <span id="lives-count">3</span></div>
+                <div id="hud-level" class="hud-box">Bioma: <span id="level-name">Bosque Antiguo</span></div>
+                <div id="hud-score" class="hud-box">Gemas: <span id="score-count">000000</span></div>
+            </div>
+            
+            <div id="boss-health-container" class="hidden">
+                <div class="boss-name">Señor Oscuro</div>
+                <div class="health-bar-bg">
+                    <div id="boss-health-bar" class="health-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div id="mobile-controls">
+                <div class="mobile-dpad">
+                    <button id="btn-left" class="mobile-btn">&lt;</button>
+                    <button id="btn-right" class="mobile-btn">&gt;</button>
+                </div>
+                <div class="mobile-actions">
+                    <button id="btn-action" class="mobile-btn">B</button>
+                    <button id="btn-jump" class="mobile-btn">A</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI Overlays -->
+        
+        <!-- Screen: Device Select -->
+        <div id="screen-device-select" class="overlay-screen active">
+            <h1 class="game-title">THE 5 ELEMENTS<br><span>QUEST</span></h1>
+            <div class="panel glass">
+                <h2>Selecciona tu Dispositivo</h2>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <button id="btn-device-pc" class="btn primary">JUGAR EN PC</button>
+                    <button id="btn-device-mobile" class="btn primary">JUGAR EN MÓVIL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen: Main Menu -->
+        <div id="screen-main" class="overlay-screen hidden">
+            <h1 class="game-title">THE 5 ELEMENTS<br><span>QUEST</span></h1>
+            <div class="panel glass">
+                <h2>Ingresa tu nombre</h2>
+                <input type="text" id="player-name" placeholder="Ej: Player1" maxlength="12" autocomplete="off">
+                <button id="btn-start" class="btn primary">Comenzar</button>
+            </div>
+        </div>
+
+        <!-- Screen: Character Select -->
+        <div id="screen-char-select" class="overlay-screen hidden">
+            <h2 class="title-glow">Selecciona tu Héroe</h2>
+            <div class="character-grid">
+                <div class="char-card" data-char="fire">
+                    <div class="char-preview bg-red"></div>
+                    <h3>Fuego</h3>
+                    <p>Velocidad +20%</p>
+                </div>
+                <div class="char-card" data-char="air">
+                    <div class="char-preview bg-blue"></div>
+                    <h3>Aire</h3>
+                    <p>Gravedad -20%</p>
+                </div>
+                <div class="char-card" data-char="earth">
+                    <div class="char-preview bg-green"></div>
+                    <h3>Tierra</h3>
+                    <p>Inmune 1s post-daño</p>
+                </div>
+                <div class="char-card" data-char="water">
+                    <div class="char-preview bg-yellow"></div>
+                    <h3>Agua</h3>
+                    <p>Fricción + resbala</p>
+                </div>
+                <div class="char-card" data-char="lightning">
+                    <div class="char-preview bg-purple"></div>
+                    <h3>Rayo</h3>
+                    <p>Gemas x2</p>
+                </div>
+            </div>
+            <button id="btn-confirm-char" class="btn primary disabled">Confirmar</button>
+        </div>
+
+        <!-- Screen: Story / Level Intro -->
+        <div id="screen-story" class="overlay-screen hidden">
+            <div class="story-box glass">
+                <h2 id="story-title">Capítulo 1</h2>
+                <p id="story-text" class="typewriter"></p>
+                <button id="btn-continue-story" class="btn primary">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Screen: Game Over / Victory -->
+        <div id="screen-end" class="overlay-screen hidden">
+            <h1 id="end-title" class="title-glow">GAME OVER</h1>
+            <div class="panel glass">
+                <p id="end-stats">Puntuación Final: 0</p>
+                
+                <h3>Top 5 Mejores Jugadores</h3>
+                <ul id="scoreboard-list" class="scoreboard">
+                    <!-- Dynamic content -->
+                </ul>
+                
+                <button id="btn-restart" class="btn primary">Volver al Inicio</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
